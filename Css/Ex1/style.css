@@ -1,0 +1,11 @@
+/* Header styles */
+h2 {
+  color: #1565c0;
+  font-family: Arial, sans-serif;
+}
+
+/* Paragraph styles */
+p {
+  font-size: 16px;
+  color: #333;
+}

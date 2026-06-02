@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grid Classes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .col-demo { background: #1565c0; color: white; padding: 16px; text-align: center; border: 1px solid #fff; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-light">
+
+  <div class="container mt-5">
+    <h2 class="mb-4">Grid Classes Demo</h2>
+
+    <!-- Equal columns -->
+    <h5>Equal Columns (col)</h5>
+    <div class="row g-2 mb-4">
+      <div class="col"><div class="col-demo">col</div></div>
+      <div class="col"><div class="col-demo">col</div></div>
+      <div class="col"><div class="col-demo">col</div></div>
+    </div>
+
+    <!-- Specific widths -->
+    <h5>Specific Widths</h5>
+    <div class="row g-2 mb-4">
+      <div class="col-4"><div class="col-demo">col-4</div></div>
+      <div class="col-8"><div class="col-demo">col-8</div></div>
+    </div>
+
+    <!-- Responsive -->
+    <h5>Responsive (col-sm-6 col-md-4)</h5>
+    <div class="row g-2">
+      <div class="col-sm-6 col-md-4"><div class="col-demo">A</div></div>
+      <div class="col-sm-6 col-md-4"><div class="col-demo">B</div></div>
+      <div class="col-sm-6 col-md-4"><div class="col-demo">C</div></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

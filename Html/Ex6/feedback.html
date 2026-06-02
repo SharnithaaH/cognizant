@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Event Feedback</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-top: 14px; font-weight: bold; }
+    input, select, textarea {
+      width: 100%; padding: 8px; margin-top: 4px;
+      border: 1.5px solid #ccc; border-radius: 4px;
+      font-size: 1rem; box-sizing: border-box;
+    }
+    input.error { border-color: red; }
+    #phoneError { color: red; font-size: 0.85rem; display: none; }
+    #feeDisplay {
+      margin-top: 8px; padding: 8px 12px;
+      background: #fff9c4; font-weight: bold;
+      border-radius: 4px; display: none;
+    }
+    #feedbackCount { font-size: 0.8rem; color: #777; text-align: right; }
+    img {
+      width: 180px; border: 2px solid #aaa;
+      border-radius: 6px; cursor: pointer;
+      transition: transform 0.3s; margin-top: 10px;
+    }
+    img.enlarged { transform: scale(1.6); }
+    button {
+      margin-top: 14px; padding: 10px 24px;
+      background: #c94c1e; color: white;
+      border: none; border-radius: 4px; cursor: pointer;
+    }
+    #confirmMsg { color: green; font-weight: bold; display: none; }
+  </style>
+</head>
+<body>
+
+  <h2>Event Feedback</h2>
+
+  <!-- onblur: phone validation -->
+  <label for="phone">Phone Number</label>
+  <input type="tel" id="phone" placeholder="10-digit number"
+         onblur="validatePhone(this)" />
+  <div id="phoneError">⚠️ Enter a valid 10-digit number.</div>
+
+  <!-- onchange: show event fee -->
+  <label for="feedbackEvent">Select Event</label>
+  <select id="feedbackEvent" onchange="showFee(this)">
+    <option value="">– Choose –</option>
+    <option value="Free">🌿 Garden Day</option>
+    <option value="₹200">🎨 Art Square</option>
+    <option value="₹500">🏃 Fun Run</option>
+    <option value="₹350">🍲 Food Fest</option>
+  </select>
+  <div id="feeDisplay">Event Fee: <span id="feeValue"></span></div>
+
+  <!-- onkeyup: character counter -->
+  <label for="feedbackText">Your Feedback</label>
+  <textarea id="feedbackText" rows="4"
+            onkeyup="countChars(this)"
+            placeholder="Share your experience…"></textarea>
+  <div id="feedbackCount">0 characters</div>
+
+  <!-- ondblclick: enlarge image -->
+  <p><strong>Double-click photo to enlarge:</strong></p>
+  <img src="https://picsum.photos/seed/garden/300/200"
+       alt="Event photo"
+       ondblclick="this.classList.toggle('enlarged')" />
+
+  <!-- onclick: confirmation -->
+  <br/>
+  <button onclick="submitFeedback()">Submit Feedback</button>
+  <p id="confirmMsg">✅ Feedback submitted!</p>
+
+  <script>
+    function validatePhone(el) {
+      const valid = /^\d{10}$/.test(el.value.trim());
+      el.classList.toggle('error', !valid && el.value !== '');
+      document.getElementById('phoneError').style.display =
+        (!valid && el.value !== '') ? 'block' : 'none';
+    }
+
+    function showFee(sel) {
+      document.getElementById('feeValue').textContent = sel.value;
+      document.getElementById('feeDisplay').style.display =
+        sel.value ? 'block' : 'none';
+    }
+
+    function countChars(el) {
+      document.getElementById('feedbackCount').textContent =
+        el.value.length + ' characters';
+    }
+
+    function submitFeedback() {
+      document.getElementById('confirmMsg').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

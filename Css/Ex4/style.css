@@ -1,0 +1,50 @@
+/* Universal reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body with background image and fallback color */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #e8f0fe;
+  background-image: url('https://picsum.photos/seed/city/1200/800');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  color: #333;
+}
+
+/* Header with HEX color */
+header {
+  background-color: #1a237e;
+  color: #ffffff;
+  padding: 20px 24px;
+}
+
+/* Hero section with gradient */
+.hero {
+  background: linear-gradient(135deg, #1565c0, #42a5f5);
+  color: white;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* Info section with RGBA background */
+.info {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 40px 24px;
+  margin: 20px;
+  border-radius: 8px;
+}
+
+.info h2 {
+  color: #1565c0;
+  margin-bottom: 10px;
+}

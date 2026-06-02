@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Geolocation</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; }
+    button {
+      padding: 10px 20px; background: #1565c0; color: white;
+      border: none; border-radius: 4px; cursor: pointer; font-size: 1rem;
+    }
+    button:hover { background: #0d47a1; }
+    #result {
+      margin-top: 16px; padding: 14px;
+      border: 1px solid #ccc; border-radius: 6px;
+      background: #f9f9f9; display: none; line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Find Nearby Events</h2>
+  <p>Click below to detect your location.</p>
+
+  <button onclick="findNearby()">📍 Find Nearby Events</button>
+
+  <div id="result"></div>
+
+  <script>
+    function findNearby() {
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.textContent = '⏳ Fetching your location…';
+
+      if (!navigator.geolocation) {
+        result.textContent = '❌ Geolocation not supported by this browser.';
+        return;
+      }
+
+      const options = {
+        enableHighAccuracy: true,
+        timeout: 8000,
+        maximumAge: 0
+      };
+
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lon = pos.coords.longitude.toFixed(5);
+          const acc = Math.round(pos.coords.accuracy);
+          result.innerHTML =
+            '<strong>📍 Location found!</strong><br/>' +
+            'Latitude: <b>' + lat + '</b><br/>' +
+            'Longitude: <b>' + lon + '</b><br/>' +
+            'Accuracy: <b>±' + acc + ' m</b><br/><br/>' +
+            '<strong>Nearest Events:</strong><br/>' +
+            '🌿 Garden Day – 1.2 km<br/>' +
+            '🎨 Art Square – 2.8 km<br/>' +
+            '🏃 Fun Run – 3.5 km';
+        },
+        function(err) {
+          const msgs = {
+            1: '🔒 Permission denied.',
+            2: '📡 Position unavailable.',
+            3: '⏱️ Request timed out.'
+          };
+          result.textContent = msgs[err.code] || '❌ ' + err.message;
+        },
+        options
+      );
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body font */
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  background: #f5f5f5;
+  color: #333;
+  line-height: 1.7;
+}
+
+/* Header – display font */
+header {
+  background: #1565c0;
+  color: white;
+  padding: 24px;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* Section headings */
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #1565c0;
+}
+
+/* Intro section */
+.intro {
+  padding: 40px 24px;
+}
+
+/* Description paragraph */
+.description {
+  font-size: 1rem;
+  font-style: italic;
+  text-align: justify;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  color: #555;
+}
+
+/* Events section */
+.events {
+  padding: 40px 24px;
+  background: white;
+}
+
+.events h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.events p {
+  font-size: 0.95rem;
+  color: #666;
+}

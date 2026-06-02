@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Async JS</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; }
+    .eventCard { border: 1px solid #ccc; padding: 12px; margin: 8px 0; border-radius: 6px; background: white; }
+    #spinner { display: none; color: #1565c0; font-weight: bold; margin: 12px 0; }
+  </style>
+</head>
+<body>
+
+  <h1>Fetch Events (Async)</h1>
+  <button onclick="loadWithPromise()">Load with .then()</button>
+  <button onclick="loadWithAsync()">Load with async/await</button>
+
+  <div id="spinner">⏳ Loading events…</div>
+  <div id="eventList"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

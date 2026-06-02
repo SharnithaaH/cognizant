@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DevTools Debugging</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    h3 { margin-top: 24px; }
+    #inspectMe { background: #fff9c4; padding: 10px; border-radius: 4px; }
+    button {
+      margin: 8px 8px 0 0; padding: 9px 18px;
+      background: #1e6b73; color: white;
+      border: none; border-radius: 4px; cursor: pointer;
+    }
+    button:hover { background: #155a61; }
+    #output {
+      margin-top: 16px; padding: 12px;
+      background: #0d1117; color: #a5d6a7;
+      font-family: monospace; font-size: 0.87rem;
+      border-radius: 6px; white-space: pre-wrap; display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Chrome DevTools Practice</h2>
+
+  <!-- 1. Inspect Element -->
+  <h3>1. Inspect Element</h3>
+  <p id="inspectMe">
+    Right-click this paragraph → <strong>Inspect</strong>.
+    Try changing the background color live in the Styles panel.
+  </p>
+
+  <!-- 2. Console Logs -->
+  <h3>2. Console Logging</h3>
+  <button onclick="runLogs()">Fire Console Logs</button>
+
+  <!-- 3. Breakpoints -->
+  <h3>3. Breakpoints</h3>
+  <p>Open DevTools → Sources → set a breakpoint inside <code>debugFn()</code>.</p>
+  <button onclick="debugFn()">Trigger Breakpoint Function</button>
+
+  <div id="output"></div>
+
+  <script>
+    function runLogs() {
+      console.log('✅ log: Portal loaded successfully');
+      console.warn('⚠️ warn: Check for undefined values');
+      console.error('🔴 error: Simulated – eventId not found');
+      console.table([
+        { event: 'Garden Day', fee: 0,   attendees: 42  },
+        { event: 'Art Square', fee: 200, attendees: 28  },
+        { event: 'Fun Run',    fee: 500, attendees: 115 },
+      ]);
+      console.group('Portal Info');
+        console.log('Version: 1.0.0');
+        console.log('Time:', new Date().toLocaleTimeString());
+      console.groupEnd();
+
+      const out = document.getElementById('output');
+      out.style.display = 'block';
+      out.textContent =
+        'Logs fired! Open DevTools → Console to see:\n' +
+        '  console.log, warn, error, table, group';
+    }
+
+    function debugFn() {
+      let portalName = 'CivicPulse';
+      let eventCount = 5;
+      let now        = new Date().toISOString();
+      let message    = portalName + ' | Events: ' + eventCount + ' | ' + now;
+      console.log('debugFn:', message);
+
+      const out = document.getElementById('output');
+      out.style.display = 'block';
+      out.textContent =
+        'debugFn() ran!\n' + message +
+        '\n\nTIP: Set a breakpoint on line 1 of this function in Sources panel.';
+    }
+  </script>
+
+</body>
+</html>

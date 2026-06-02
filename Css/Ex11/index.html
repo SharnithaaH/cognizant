@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Debug with DevTools</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>CivicPulse – Debug Practice</h1>
+  </header>
+
+  <main>
+    <h2>DevTools Checklist</h2>
+
+    <div class="checklist">
+      <div class="check-item">
+        <h3>1. Device Toolbar</h3>
+        <p>Press <kbd>F12</kbd> → click the device icon → simulate iPhone, iPad, desktop.</p>
+      </div>
+      <div class="check-item">
+        <h3>2. Inspect Styles</h3>
+        <p id="inspectMe">Right-click this paragraph → Inspect → change color live in Styles panel.</p>
+      </div>
+      <div class="check-item">
+        <h3>3. Network Tab</h3>
+        <p>Open Network tab → reload → filter by <strong>CSS</strong> → confirm <code>styles.css</code> loads with status 200.</p>
+      </div>
+      <div class="check-item">
+        <h3>4. Console</h3>
+        <button onclick="runDebug()">Run Debug Logs</button>
+        <div id="output"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function runDebug() {
+      console.log('✅ styles.css loaded successfully');
+      console.warn('⚠️ Check layout on screens below 480px');
+      console.error('🔴 Simulated error: element #missing not found');
+
+      const out = document.getElementById('output');
+      out.style.display = 'block';
+      out.textContent = 'Logs fired! Open DevTools → Console to see them.';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  padding: 32px;
+}
+
+h2 {
+  color: #1565c0;
+  margin: 24px 0 12px;
+}
+
+/* Event card – box model demo */
+.eventCard {
+  background: white;
+  border: 2px solid #1565c0;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.eventCard h3 {
+  margin-bottom: 8px;
+  color: #1565c0;
+}
+
+/* Form */
+form {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 24px;
+  margin-top: 12px;
+  max-width: 400px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+
+input {
+  width: 100%;
+  padding: 9px;
+  border: 1.5px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Outline on focus */
+input:focus {
+  outline: 3px solid #42a5f5;
+  border-color: #1565c0;
+}
+
+button {
+  margin-top: 16px;
+  padding: 10px 24px;
+  background: #1565c0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* visibility: hidden – element hidden but space remains */
+.hidden-vis {
+  visibility: hidden;
+  color: red;
+  margin-top: 10px;
+}
+
+/* display: none – element completely removed from layout */
+.hidden-disp {
+  display: none;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Image Gallery</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    caption { font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; text-align: left; }
+    td { padding: 10px; text-align: center; }
+    .evt-img {
+      width: 200px;
+      height: 130px;
+      object-fit: cover;
+      border: 3px solid #aaa;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .evt-img.enlarged { transform: scale(1.5); }
+    .img-caption { font-size: 0.85rem; color: #555; margin-top: 5px; }
+  </style>
+</head>
+<body>
+
+  <!-- Image Gallery Table -->
+  <table>
+    <caption>Community Events – 2024 Photo Gallery</caption>
+    <tr>
+      <td>
+        <img class="evt-img"
+             src="https://picsum.photos/seed/garden/400/250"
+             alt="Community Garden Day"
+             title="Community Garden Day – June 2024"
+             ondblclick="this.classList.toggle('enlarged')" />
+        <p class="img-caption">🌿 Garden Day</p>
+      </td>
+      <td>
+        <img class="evt-img"
+             src="https://picsum.photos/seed/art123/400/250"
+             alt="Art in the Square"
+             title="Art in the Square – July 2024"
+             ondblclick="this.classList.toggle('enlarged')" />
+        <p class="img-caption">🎨 Art Square</p>
+      </td>
+      <td>
+        <img class="evt-img"
+             src="https://picsum.photos/seed/run42/400/250"
+             alt="Charity Fun Run"
+             title="Charity Fun Run – August 2024"
+             ondblclick="this.classList.toggle('enlarged')" />
+        <p class="img-caption">🏃 Fun Run</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <img class="evt-img"
+             src="https://picsum.photos/seed/food77/400/250"
+             alt="Food Festival"
+             title="Food & Culture Fest – September 2024"
+             ondblclick="this.classList.toggle('enlarged')" />
+        <p class="img-caption">🍲 Food Fest</p>
+      </td>
+      <td>
+        <img class="evt-img"
+             src="https://picsum.photos/seed/music99/400/250"
+             alt="Music Night"
+             title="Music Night – October 2024"
+             ondblclick="this.classList.toggle('enlarged')" />
+        <p class="img-caption">🎵 Music Night</p>
+      </td>
+      <td>
+        <img class="evt-img"
+             src="https://picsum.photos/seed/civic55/400/250"
+             alt="Civic Awards"
+             title="Civic Awards – November 2024"
+             ondblclick="this.classList.toggle('enlarged')" />
+        <p class="img-caption">🏆 Civic Awards</p>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

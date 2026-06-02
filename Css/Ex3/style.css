@@ -1,0 +1,38 @@
+/* Universal selector – reset margin and padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Element selector – all h2 tags */
+h2 {
+  color: #1565c0;
+  margin: 20px 0 10px;
+  font-family: Arial, sans-serif;
+}
+
+/* ID selector – main banner */
+#mainHeader {
+  background-color: #0d1117;
+  color: #f0c040;
+  padding: 20px 24px;
+  font-size: 2rem;
+}
+
+/* Class selector – event cards */
+.eventCard {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 16px;
+  margin: 12px 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Grouping selector – h3 and p together */
+h3, p {
+  font-family: Arial, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}

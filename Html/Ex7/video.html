@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Promo Video</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; text-align: center; }
+    video { width: 100%; border-radius: 8px; }
+    #videoStatus { margin-top: 12px; font-weight: bold; color: #1e6b73; min-height: 1.4rem; }
+  </style>
+</head>
+<body>
+
+  <h2>Community Event Promo Video</h2>
+
+  <video controls
+         oncanplay="document.getElementById('videoStatus').textContent = '🎬 Video is ready to play!'"
+         onplay="document.getElementById('videoStatus').textContent = '▶ Playing…'"
+         onpause="document.getElementById('videoStatus').textContent = '⏸ Paused'"
+         onended="document.getElementById('videoStatus').textContent = '✔ Video ended!'">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+    <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg" />
+    Your browser does not support HTML5 video.
+  </video>
+
+  <div id="videoStatus">Loading video…</div>
+
+  <script>
+    window.onbeforeunload = function(e) {
+      const msg = 'Are you sure you want to leave? Your form data may be lost.';
+      e.returnValue = msg;
+      return msg;
+    };
+  </script>
+
+</body>
+</html>
